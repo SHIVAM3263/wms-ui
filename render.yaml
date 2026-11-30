@@ -1,0 +1,17 @@
+# Render Blueprint for the UI (free static site). VITE_API_BASE_URL is baked
+# in at build time and must point at the hosted API's HTTPS origin.
+services:
+  - type: web
+    name: wms-ui
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_API_BASE_URL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
