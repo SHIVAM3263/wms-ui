@@ -4,9 +4,9 @@ A small warehouse management application: a 5×5 floor (A1 is the transfer point
 locations), one shuttle, and three roles. Technicians load and unload pallets, auditors inspect
 occupancy and history, and admins do everything, including user management.
 
-- **UI (this repo):** React 19 + TypeScript + Vite, MUI, TanStack Query, Recharts, Playwright — <UI_REPO_URL>
-- **API:** Django 5.2 + Django REST Framework — <API_REPO_URL> ([setup README](<API_REPO_URL>#readme))
-- **Hosted:** UI <HOSTED_UI_URL> · API <HOSTED_API_URL> · Login <HOSTED_UI_URL>/login
+- **UI (this repo):** React 19 + TypeScript + Vite, MUI, TanStack Query, Recharts, Playwright — https://github.com/SHIVAM3263/wms-ui
+- **API:** Django 5.2 + Django REST Framework — https://github.com/SHIVAM3263/wms-api ([setup README](https://github.com/SHIVAM3263/wms-api#readme))
+- **Hosted:** UI https://wms-ui-4k39.onrender.com · API https://wms-api-435m.onrender.com · Login https://wms-ui-4k39.onrender.com/login
 - **Docs:** [DESIGN.md](DESIGN.md) (decisions, data model, history definition) · [AI_USAGE.md](AI_USAGE.md)
 
 Demo usernames: `demo_admin`, `demo_auditor`, `demo_technician`. The hosted passwords are supplied
@@ -32,7 +32,7 @@ Access rules are enforced by the API. The UI only hides what a role can't use.
 
 ## Run locally
 
-Start the API first (full details in the [API README](<API_REPO_URL>#readme)):
+Start the API first (full details in the [API README](https://github.com/SHIVAM3263/wms-api#readme)):
 
 ```bash
 # in the API repo
