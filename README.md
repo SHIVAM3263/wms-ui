@@ -5,7 +5,7 @@ locations), one shuttle, and three roles. Technicians load and unload pallets, a
 occupancy and history, and admins do everything, including user management.
 
 - **UI (this repo):** React 19 + TypeScript + Vite, MUI, TanStack Query, Recharts, Playwright — https://github.com/SHIVAM3263/wms-ui
-- **API:** Django 5.2 + Django REST Framework — https://github.com/SHIVAM3263/wms-api ([setup README](https://github.com/SHIVAM3263/wms-api#readme))
+- **API:** Django 5.2 + Django REST Framework — https://github.com/SHIVAM3263/wms-api ([setup README](https://github.com/SHIVAM3263/wms-api/blob/ce7d4aa6fdea40c4ecd9d18fc60727b0a1922298/README.md))
 - **Hosted:** UI https://wms-ui-4k39.onrender.com · API https://wms-api-435m.onrender.com · Login https://wms-ui-4k39.onrender.com/login
 - **Docs:** [DESIGN.md](DESIGN.md) (decisions, data model, history definition) · [AI_USAGE.md](AI_USAGE.md)
 
@@ -32,7 +32,7 @@ Access rules are enforced by the API. The UI only hides what a role can't use.
 
 ## Run locally
 
-Start the API first (full details in the [API README](https://github.com/SHIVAM3263/wms-api#readme)):
+Start the API first (full details in the [API README](https://github.com/SHIVAM3263/wms-api/blob/ce7d4aa6fdea40c4ecd9d18fc60727b0a1922298/README.md)):
 
 ```bash
 # in the API repo
