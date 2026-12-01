@@ -86,7 +86,9 @@ Failure cases and how the app behaves:
   the live value). If the location now holds a different pallet, the API refuses with `409` instead of
   unloading something the user never reviewed. Unloading an already-empty location also returns `409`.
 - **Concurrency:** each operation is one transaction. It locks the shuttle row (`SELECT … FOR UPDATE` on
-  PostgreSQL), which serialises operations the way a single shuttle would. SQLite serialises writers.
+  PostgreSQL), which serialises operations the way a single shuttle would. SQLite has no row locks, so its
+  transactions start in `IMMEDIATE` mode: concurrent operations queue for the write lock (20 s timeout)
+  instead of deadlocking and failing with HTTP 500.
   If checks still race, the partial unique constraints raise `IntegrityError`, which maps to `409`.
 - **Shuttle not idle** → `503` "operations are paused".
 - **Session expired or revoked** → `401`. The UI clears the token and shows "session ended" on the sign-in page.

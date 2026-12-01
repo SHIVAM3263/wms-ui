@@ -82,3 +82,21 @@ testing every workflow for all three roles against DESIGN.md:
 
 I checked that each behaved correctly and matched the documented design, and I ran the Playwright
 and API test suites myself.
+
+I then reviewed the architecture and data model, and questioned how the system behaves in edge
+cases, in particular two users performing load or unload operations at the same time. Investigating
+this, I reproduced a concurrency bug on SQLite: simultaneous loads into the same location caused a
+deadlock between deferred transactions, so the losing requests failed with HTTP 500 instead of a
+clear 409 "location occupied" response (5 simultaneous loads × 10 rounds: 40 server errors). I fixed
+it by switching SQLite to `IMMEDIATE` transactions, so concurrent operations queue behind the write
+lock, and confirmed that only 201 and 409 responses remained.
+
+### Edge cases I examined
+
+| Edge case | Outcome |
+|---|---|
+| Two users loading or unloading the same location at the same time | **Found and fixed:** on SQLite, the losing requests failed with HTTP 500 (deadlocked deferred transactions). Switched to `IMMEDIATE` transactions; concurrent operations now queue, and the loser receives 409. |
+| A user acting on a stale map (another session filled the cell before their next poll) | **Verified as handled:** the Load dialog warns and blocks a destination that has been taken; if a request still races, the server re-checks inside the transaction and returns 409. Unload sends the pallet ID the user saw and is refused if the location changed. |
+| Shuttle battery at 0% | **Identified, not implemented:** battery is informational only, so operations still run. In a real system, operations should be refused below a safety threshold with a "charge the shuttle" message. Deferred because the brief excludes battery simulation. |
+| "Shuttle busy" vs. queueing for concurrent requests | **Design decision:** kept queueing, because operations are instantaneous and the queued request receives the accurate result (e.g. "location occupied"), whereas "busy" would reject valid operations. |
+| Locking via Redis instead of the database | **Considered and rejected:** the invariant lives in the database, so a lock inside the same transaction is safer, and it needs no extra infrastructure in the evaluator's SQLite-only environment. |
